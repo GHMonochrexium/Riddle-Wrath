@@ -8,7 +8,8 @@ screen.title("Riddle Wrath")
 questions = []
 colours = ["crimson","red","yellow","green"]
 score =0
-riddles= {"What word starts with E, ends with E, and usually has only one letter inside?":"envolope","What runs all around a backyard, yet never moves?": "fence","What belongs to you, but other people use it more than you do?": "your name", "What has a head and a tail, but no body?": "coin","What gets wetter the more it dries?": "towel"}
+count = 1
+riddles= {"What word starts with E, ends with E, and usually has only one letter inside?":"envolope","What runs all around a backyard, yet never moves?": "fence","What belongs to you, but other people use it more than you do?": "your name", "What has a head and a tail, but no body?": "coin","What gets wetter the more it dries?": "towel","What can you hold in your right hand, but never in your left hand?": "your left hand","What's red and really bad for your teeth?": "A brick","What has hands but can't clap?": "clock"," Which single word is misspelled in every dictionary?": "incorrect"," What rises and falls without changing position?": "temperature","": ""}
 for i in riddles.keys():
     questions.append(i)
 currentquestion= questions[0]
@@ -22,13 +23,22 @@ def Start():
     shuffledawnser = "".join(awnserlist)
     label3.config(text=shuffledawnser)
 def Next():
-    global questions,colours,riddles,currentquestion, score
+    global questions,colours,riddles,currentquestion, score, count
+    count = count+1
     awnser = e1.get()
     e1.delete(0, tk.END)
     if awnser == riddles[currentquestion]:
         messagebox.showinfo("Correct","Your awnser was correct!")
         score = score+1
         label4.config(text="Score:  "+ str(score))
+
+    elif count == 11:
+        if score > 7:
+            messagebox.showinfo("You Won","You won the riddle game!")
+            screen.destroy()
+        else:
+            messagebox.showinfo("You lost..","Unfortunately you lost")
+            screen.destroy()
 
     else:
         messagebox.showinfo("Incorrect","your awnser was incorrect, better luck nect time..")
@@ -56,5 +66,5 @@ b1= tk.Button(text="Start",font=("Creepster", 16), width=25,height=2,bg="lightbl
 b1.place(x=200,y=500)
 b2= tk.Button(text="Next",font=("Creepster", 16), width=25,height=2,bg="lightblue",fg="grey",command=Next)
 b2.place(x=500,y=500)
-
+#show people
 screen.mainloop()
